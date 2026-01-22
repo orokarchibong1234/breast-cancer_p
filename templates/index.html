@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <div class="glass-card">
+            <h1>Breast Cancer <br><span>Prediction System</span></h1>
+            <p class="subtitle">Enter tumor features below to analyze</p>
+            
+            <form action="{{ url_for('predict') }}" method="post">
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="radius_mean">Radius Mean</label>
+                        <input type="number" step="any" name="radius_mean" id="radius_mean" placeholder="e.g. 14.2" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="texture_mean">Texture Mean</label>
+                        <input type="number" step="any" name="texture_mean" id="texture_mean" placeholder="e.g. 20.5" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="perimeter_mean">Perimeter Mean</label>
+                        <input type="number" step="any" name="perimeter_mean" id="perimeter_mean" placeholder="e.g. 90.3" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="area_mean">Area Mean</label>
+                        <input type="number" step="any" name="area_mean" id="area_mean" placeholder="e.g. 654.0" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="smoothness_mean">Smoothness Mean</label>
+                        <input type="number" step="any" name="smoothness_mean" id="smoothness_mean" placeholder="e.g. 0.09" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-predict">Analyze Tumor</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="result-box {{ result_class }}">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+            {% endif %}
+            
+            <div class="footer">
+                <p>For educational purposes only. Not a medical diagnostic tool.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
